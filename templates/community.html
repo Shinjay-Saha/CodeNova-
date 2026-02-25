@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Community Risk Dashboard</h2>
+
+<p><strong>Location:</strong> {{ data.location }}</p>
+<p><strong>Temperature:</strong> {{ data.temperature }} °C</p>
+<p><strong>AQI:</strong> {{ data.aqi }}</p>
+<p><strong>UV Index:</strong> {{ data.uv }}</p>
+
+<hr>
+
+<h3>Community Alert Status:
+    <span class="badge">{{ level }}</span>
+</h3>
+
+{% if level == "DISASTER ALERT" %}
+<div class="alert">
+    🚨 Severe environmental conditions detected. Public advisory issued.
+</div>
+{% elif level == "High Alert" %}
+<div class="warning">
+    ⚠️ Elevated environmental risk. Caution advised.
+</div>
+{% else %}
+<div class="safe">
+    ✅ Environmental conditions normal.
+</div>
+{% endif %}
+
+{% endblock %}

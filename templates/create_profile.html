@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Create Profile</h2>
+
+<form method="POST">
+    <label>Name:</label><br>
+    <input type="text" name="name" required><br><br>
+
+    <label>Age:</label><br>
+    <input type="number" name="age" required><br><br>
+
+    <label>Health Condition:</label>
+    <select name="condition" required>
+        <option value="None">None</option>
+        <option value="Asthma">Asthma</option>
+        <option value="Heart Disease">Heart Disease</option>
+        <option value="Skin Sensitivity">Skin Sensitivity</option>
+    </select>
+
+    <button type="submit">Create Profile</button>
+</form>
+
+{% endblock %}

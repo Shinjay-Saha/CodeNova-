@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="top-bar">
+    <div class="left">
+        <form method="POST" action="/select_profile">
+            <select name="profile_name" onchange="this.form.submit()">
+                <option value="">Select Profile</option>
+        
+                {% for p in profiles %}
+                <option value="{{ p.name }}" {% if selected_profile and p.name==selected_profile.name %} selected {% endif %}>
+                    {{ p.name }}
+                </option>
+                {% endfor %}
+        
+            </select>
+        </form>
+    </div>
+
+    <div class="center">
+        <h2>Environmental Monitoring System</h2>
+    </div>
+
+    <div class="right">
+        <a class="btn" href="{{ url_for('create_profile') }}">+ New Profile</a>
+    </div>
+</div>
+
+<hr>
+
+<div class="location-box">
+    <form method="POST">
+        <input type="text" name="location" placeholder="Enter Location" required>
+        <button type="submit">Fetch Environmental Data</button>
+    </form>
+</div>
+
+{% if environment_data %}
+<canvas id="envChart" width="400" height="200">
+    <script>
+        const ctx = document.getElementById('envChart').getContext('2d');
+
+        const envChart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Temperature (°C)', 'AQI', 'UV Index'],
+                datasets: [{
+                    label: 'Environmental Metrics',
+                    data: [
+                        {{ environment_data.temperature }},
+                {{ environment_data.aqi }},
+                        {{ environment_data.uv }}
+                    ],
+        backgroundColor: [
+            'rgba(255, 99, 132, 0.6)',
+            'rgba(255, 159, 64, 0.6)',
+            'rgba(255, 205, 86, 0.6)'
+        ],
+            borderColor: [
+                'rgba(255, 99, 132, 1)',
+                'rgba(255, 159, 64, 1)',
+                'rgba(255, 205, 86, 1)'
+            ],
+                borderWidth: 1
+                }]
+            },
+        options: {
+            responsive: true,
+                scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+        });
+    </script>
+</canvas>
+<div class="data-box">
+    <h3>Environmental Conditions for {{ environment_data.location }}</h3>
+    <p><strong>Temperature:</strong> {{ environment_data.temperature }} °C</p>
+    <p><strong>AQI:</strong> {{ environment_data.aqi }}</p>
+    <p><strong>UV Index:</strong> {{ environment_data.uv }}</p>
+</div>
+
+<br>
+
+<div style="text-align:center;">
+    <a class="btn" href="{{ url_for('personal') }}">
+        Analyze Personal Risk
+    </a>
+
+    <a class="btn" href="{{ url_for('community') }}">
+        View Community Risk
+    </a>
+</div>
+{% endif %}
+
+{% endblock %}

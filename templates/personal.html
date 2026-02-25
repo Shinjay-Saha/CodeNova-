@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% if state == "no_profiles" %}
+<h3>No profiles created yet.</h3>
+<p>Please create a profile first.</p>
+
+{% elif state == "no_profile_selected" %}
+<h3>Please select a profile from Home.</h3>
+
+{% elif state == "no_data" %}
+<h3>Please fetch environmental data from Home first.</h3>
+
+{% elif state == "ready" %}
+
+<h2>Personal Risk Dashboard</h2>
+
+<p><strong>Name:</strong> {{ profile.name }}</p>
+<p><strong>Age:</strong> {{ profile.age }}</p>
+<p><strong>Health Condition:</strong> {{ profile.condition }}</p>
+
+<hr>
+
+<p><strong>Location:</strong> {{ data.location }}</p>
+<p><strong>Temperature:</strong> {{ data.temperature }} °C</p>
+<p><strong>AQI:</strong> {{ data.aqi }}</p>
+<p><strong>UV Index:</strong> {{ data.uv }}</p>
+
+<hr>
+
+<div style="margin-top: 15px;">
+    <h3>
+        Risk Level:
+        <span class="badge {{ level|lower }}">
+            {{ level }}
+        </span>
+    </h3>
+</div>
+
+{% if reasons %}
+<h4>Reasons:</h4>
+<ul>
+    {% for reason in reasons %}
+    <li>{{ reason }}</li>
+    {% endfor %}
+</ul>
+
+<h4>Recommended Actions:</h4>
+<ul>
+    {% for rec in recommendations %}
+    <li>{{ rec }}</li>
+    {% endfor %}
+</ul>
+{% else %}
+<p>All conditions are within safe limits.</p>
+{% endif %}
+
+{% endif %}
+
+{% endblock %}
